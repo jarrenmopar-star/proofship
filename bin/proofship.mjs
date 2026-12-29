@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // ProofShip CLI — free, agent-native, proof-gated coding. Works in any editor/terminal.
-import { mkdirSync, writeFileSync, existsSync, lstatSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, lstatSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { VERSION, McpClient, routeModel, listProviders, callModel, runTests, snapshot, proofGate, redact, truncate } from '../lib/core.mjs';
+import { VERSION, McpClient, routeModel, listProviders, callModel, runTests, snapshot, proofGate, verifyAttestation, redact, truncate } from '../lib/core.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const root = resolve(process.env.PROOFSHIP_ROOT || process.cwd());
@@ -30,7 +30,7 @@ Usage:
   proofship doctor            Check model route, MCP connection, test detection
   proofship audit             Snapshot repo + run tests + proof verdict
   proofship run "<task>"      Plan with model (if key set), then proof gate
-  proofship gate              Run tests only; exit 0 only if proved
+  proofship gate              Run tests only; exit 0 only if proved / proofship verify [path] [--json]  Verify .proofship/proof.json attestation; exit 0 only if valid + proved
   proofship models            Show model router (keys never printed)
 
 Env:
@@ -65,8 +65,10 @@ try {
     writeProof(proof);
     out({ ...proof, testOutputTail: test.outputTail || test.reason });
     process.exit(proof.passed ? 0 : 1);
-  } else if (cmd === 'run') {
-    const task = rest.join(' ').trim();
+  } else if (cmd === 'verify') { const json = rest.includes('--json'); const arg = rest.find(a => a !== '--json'); const file = arg ? resolve(arg) : join(root, '.proofship', 'proof.json'); let proof; try { proof = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { const r = { valid: false, passed: false, file, errors: ['cannot read/parse proof: ' + e.message] }; out(json ? r : 'NOT VERIFIED ' + file + '
+String.fromCharCode(10) + r.errors.join(String.fromCharCode(10))); process.exit(1); } const r = { ...verifyAttestation(proof), file, verdict: proof.verdict, at: proof.at }; out(json ? r : ((r.valid && r.passed ? 'VERIFIED - proved' : 'NOT VERIFIED') + ' ' + file + (r.errors.length ? '
+String.fromCharCode(10) + r.errors.join(String.fromCharCode(10)) : ''))); process.exit(r.valid && r.passed ? 0 : 1); } else if (cmd === 'run') {
+    } else if (cmd === 'run') { const task = rest.join(' ').trim();
     if (!task) { console.error('run needs a task: proofship run "fix the failing login test"'); process.exit(2); }
     const route = routeModel(); const snap = snapshot(root);
     let plan = '(offline mode — no model key; plan step skipped, proof gate still enforced)';
