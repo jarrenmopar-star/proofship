@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jarrenmopar-star/proofship/blob/main/attestation.schema.json",
+  "title": "ProofShip proof attestation (.proofship/proof.json)",
+  "description": "Written by proofship gate/run. Verify with: proofship verify [path] [--json]. Digest is sha256(JSON.stringify({task, checks, cmd: test?.command, exit: test?.exitCode})).",
+  "type": "object",
+  "required": ["product", "version", "task", "passed", "checks", "test", "attestation", "at", "verdict"],
+  "properties": {
+    "product": { "const": "ProofShip" },
+    "version": { "type": "string", "minLength": 1 },
+    "task": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "checks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "pass"], "additionalProperties": true,
+        "properties": { "name": { "type": "string" }, "pass": { "type": "boolean" } }
+      }
+    },
+    "model": { "type": ["object", "null"], "additionalProperties": true },
+    "mcp": { "type": ["object", "null"], "additionalProperties": true },
+    "test": {
+      "type": ["object", "null"], "additionalProperties": true,
+      "properties": { "command": { "type": ["string", "null"] }, "exitCode": { "type": ["integer", "null"] } }
+    },
+    "files": { "type": "array" },
+    "attestation": {
+      "type": "object", "required": ["algorithm", "digest"], "additionalProperties": true,
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "at": { "type": "string", "format": "date-time" },
+    "verdict": { "type": "string", "pattern": "^(PROVED|NOT PROVED)" }
+  },
+  "additionalProperties": true
+}
