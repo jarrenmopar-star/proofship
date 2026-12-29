@@ -40,7 +40,7 @@ Env:
   GROQ_API_KEY / OPENROUTER_API_KEY   free-tier model routing
   PROOFSHIP_API_KEY (+ _API_BASE, _MODEL)  BYOK any OpenAI-compatible endpoint
   PROOFSHIP_PROVIDER                  force a provider id (see: proofship models)
-  WANTPROMPT_MCP_URL                  WantPrompt MCP endpoint (55 tools, 46 free)
+  WANTPROMPT_MCP_URL                  WantPrompt MCP endpoint (56 tools, 47 free)
   PROOFSHIP_ROOT                      project root (default: cwd)`;
 
 try {

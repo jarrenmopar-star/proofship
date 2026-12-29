@@ -56,7 +56,7 @@ package-manager scripts can still run commands defined by the project.
 | Price | Free (free-tier/BYOK models) | Subscription (~$20/mo Pro) |
 | Editor | Any editor/terminal | Their VS Code fork |
 | Done criteria | Tests must pass + attestation | Model says done |
-| Agent tools | WantPrompt MCP 55 tools (46 free) | Built-in tools |
+| Agent tools | WantPrompt MCP 56 tools (47 free) | Built-in tools |
 | Identity | DotShip name (human+agent+devices) | Account |
 | Autocomplete | ❌ not yet | ✅ tab completion |
 | Autonomous multi-file edits | ❌ MVP plans + gates; you/your agent edits | ✅ agent mode |
