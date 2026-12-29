@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ProofShip CLI — free, agent-native, proof-gated coding. Works in any editor/terminal.
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, lstatSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { VERSION, McpClient, routeModel, listProviders, callModel, runTests, snapshot, proofGate, redact, truncate } from '../lib/core.mjs';
 
@@ -8,6 +8,14 @@ const [cmd, ...rest] = process.argv.slice(2);
 const root = resolve(process.env.PROOFSHIP_ROOT || process.cwd());
 const mcpUrl = process.env.WANTPROMPT_MCP_URL || process.env.PROOFSHIP_MCP_URL || '';
 const out = (o) => console.log(typeof o === 'string' ? o : JSON.stringify(o, null, 2));
+const writeProof = (proof) => {
+  const dir = join(root, '.proofship');
+  if (existsSync(dir) && (!lstatSync(dir).isDirectory() || lstatSync(dir).isSymbolicLink())) throw new Error('.proofship must be a real directory');
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, 'proof.json');
+  if (existsSync(file) && lstatSync(file).isSymbolicLink()) throw new Error('.proofship/proof.json must not be a symbolic link');
+  writeFileSync(file, JSON.stringify(proof, null, 2));
+};
 
 async function mcpTools() {
   if (!mcpUrl) return null;
@@ -49,13 +57,12 @@ try {
     out({ product: 'ProofShip', version: VERSION, root, model: route.id,
       modelConfigured: route.keyPresent ? 'Y' : 'N',
       providers: listProviders().map(p => ({ id: p.id, model: p.model, configured: p.configured ? 'Y' : 'N', active: p.active })),
-      mcp: mcpUrl ? { url: mcpUrl, tools } : { configured: false, hint: 'set WANTPROMPT_MCP_URL to your WantPrompt MCP endpoint' },
+      mcp: mcpUrl ? { configured: true, host: (() => { try { return new URL(mcpUrl).host; } catch { return '[invalid URL]'; } })(), tools } : { configured: false, hint: 'set WANTPROMPT_MCP_URL to your WantPrompt MCP endpoint' },
       snapshot: snapshot(root) });
   } else if (cmd === 'audit' || cmd === 'gate') {
     const test = runTests(root);
     const proof = proofGate({ task: cmd, testResult: test, modelRoute: routeModel(), mcpTools: await mcpTools() });
-    mkdirSync(join(root, '.proofship'), { recursive: true });
-    writeFileSync(join(root, '.proofship', 'proof.json'), JSON.stringify(proof, null, 2));
+    writeProof(proof);
     out({ ...proof, testOutputTail: test.outputTail || test.reason });
     process.exit(proof.passed ? 0 : 1);
   } else if (cmd === 'run') {
@@ -68,13 +75,10 @@ try {
         `You are ProofShip, a proof-gated coding agent. Task: ${task}\nRepo files (${snap.fileCount}): ${snap.files.map(f => f.path).join(', ')}\nReply with a short numbered plan. Do not claim done; tests decide.`);
       plan = r.ok ? truncate(redact(r.text), 4000) : `(model call failed: ${r.error || r.status} — continuing to proof gate)`;
     }
-    console.log(`Plan (${route.id}):\n${plan}\n`);
-    console.log('Apply your edits in any editor, then the gate decides. Running tests now…');
     const test = runTests(root);
     const proof = proofGate({ task, testResult: test, modelRoute: route, mcpTools: await mcpTools() });
-    mkdirSync(join(root, '.proofship'), { recursive: true });
-    writeFileSync(join(root, '.proofship', 'proof.json'), JSON.stringify(proof, null, 2));
-    out({ ...proof, testOutputTail: test.outputTail || test.reason });
+    writeProof(proof);
+    out({ ...proof, plan, testOutputTail: test.outputTail || test.reason });
     process.exit(proof.passed ? 0 : 1);
   } else { console.error(`unknown command: ${cmd}\n\n${HELP}`); process.exit(2); }
 } catch (e) { console.error(redact(e.message)); process.exit(1); }

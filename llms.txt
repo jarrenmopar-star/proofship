@@ -1,6 +1,10 @@
 # ProofShip
-> Free, agent-native, proof-gated coding harness. The agent won't call it done until tests pass.
-MVP v0.1.0 CLI. No editor lock-in: use any editor/terminal. Model router: Google AI Studio/Gemini BYOK (GOOGLE_AI_STUDIO_KEY or GEMINI_API_KEY, free tier, gemini-2.5-flash default, key at https://aistudio.google.com/apikey), free-tier Groq/OpenRouter, or BYOK any OpenAI-compatible endpoint; offline plan+gate mode with no key. Keys read from env only, never printed.
-Connects WantPrompt MCP (55 tools, 46 free) via WANTPROMPT_MCP_URL. Identity/claim via DotShip name. Backend: FrancoBase.
-Commands: doctor, audit, run "<task>", gate, models. Proof attestation written to .proofship/proof.json; exit 0 only when proved.
-Honest limits: no hosted editor, no tab-autocomplete, no autonomous multi-file editing yet. No paid plan; no buy button until fulfillment verified.
+Free local CLI proof gate, MVP v0.1.0, Node >=18, zero runtime dependencies. Commands: `doctor`, `audit`, `run "<task>"`, `gate`, `models`. Commands emit JSON to stdout for agent consumption; diagnostics go to stderr. Audit/gate exit 0 only when a nonempty task is supplied and tests ran and passed.
+
+Model routes: Google AI Studio/Gemini BYOK (`GOOGLE_AI_STUDIO_KEY` or `GEMINI_API_KEY`, `gemini-2.5-flash` default), Groq, OpenRouter, or `PROOFSHIP_API_KEY` with an OpenAI-compatible API base. Without a key, plan generation is skipped and proof gating remains available. Keys come from environment variables; common provider key patterns are redacted from displayed errors.
+
+Optional WantPrompt MCP endpoint: `WANTPROMPT_MCP_URL`. The client accepts HTTP(S), disallows URL credentials/fragments, rejects redirects, validates JSON-RPC responses, and uses a timeout and response-size limit. Local and remote endpoints are both caller-configured.
+
+`.proofship/proof.json` contains gate checks and an unsigned SHA-256 integrity checksum over selected fields. It is not a signature and does not authenticate test execution or resist deliberate edits. Test commands launch with shell disabled and an executable allowlist; package manager scripts may execute project-defined commands.
+
+Limits: local CLI only; no hosted editor, autocomplete, autonomous code editing, paid plan, user-count claims, or benchmark claims.

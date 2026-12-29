@@ -3,7 +3,7 @@
 Free, agent-native, proof-gated coding. No editor lock-in: keep VS Code, Vim, whatever.
 Cursor sells you a new editor + subscription. ProofShip is a harness that sits in your
 terminal, routes to free-tier or your own model key, connects WantPrompt MCP tools,
-and enforces one rule: **done means tests pass, with a written attestation.**
+and reports a proof verdict when tests pass, with a written attestation.
 
 MVP v0.1.0. Honest limits below — no fake users, no fake benchmarks.
 
@@ -17,7 +17,8 @@ export WANTPROMPT_MCP_URL=<your WantPrompt MCP endpoint>
 ```
 
 ## BYOK — bring your own key
-ProofShip never stores or prints your key; it reads it from the environment only.
+ProofShip does not store your key; it reads it from the environment only. Common
+provider key formats are redacted from displayed model and MCP errors.
 `proofship models` / `doctor` show configured **Y/N**, never the value.
 
 **Google AI Studio (Gemini) — free tier, no card:**
@@ -44,6 +45,10 @@ node bin/proofship.mjs gate               # CI: exit 0 only if proved
 node bin/proofship.mjs models             # router status, keys never printed
 ```
 Attestation lands in `.proofship/proof.json` (checks, test command, exit code, SHA-256).
+The SHA-256 is an unsigned integrity checksum over selected fields. It is not a
+signature and cannot authenticate the test result or prevent deliberate file edits.
+Test executables are launched with shell disabled and an executable allowlist;
+package-manager scripts can still run commands defined by the project.
 
 ## How it stacks up vs Cursor (honest)
 | | ProofShip | Cursor |
@@ -62,4 +67,5 @@ WantPrompt MCP (proof/CI-gate tools) · DotShip (namespace/claim) · FrancoBase 
 No paid plan live; no buy button until fulfillment is verified end to end.
 
 ## Tests
-`npm test` — gate logic, router, redaction, path confinement, MCP mock, real pass/fail.
+`npm test` — gate logic, router, redaction, path confinement, MCP protocol behavior,
+and test-runner argument, timeout, and output handling.
