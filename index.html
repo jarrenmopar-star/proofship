@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofShip — coding agent that won't call it done until tests pass</title>
+<meta name="description" content="Free, agent-native, proof-gated coding harness. No editor lock-in, free-tier or BYOK models, WantPrompt MCP tools, done means tests pass.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1rem;line-height:1.55;color:#111;background:#fafafa}h1{font-size:2.2rem;line-height:1.15}.tag{font-size:1.15rem;color:#444}code,pre{background:#111;color:#7ee787;padding:.15rem .4rem;border-radius:6px}pre{padding:1rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:.5rem;text-align:left}.cta{display:inline-block;background:#111;color:#fff;padding:.8rem 1.4rem;border-radius:8px;text-decoration:none;margin:.4rem .4rem 0 0}.honest{background:#fff8e1;border:1px solid #e6c200;padding:1rem;border-radius:8px}</style></head>
+<body>
+<h1>🚢 ProofShip</h1>
+<p class="tag"><strong>The coding agent that won't call it done until tests pass.</strong><br>
+Free. No new editor. No subscription. Bring a free-tier key or your own.</p>
+<a class="cta" href="https://jarrenmopar-star.github.io/dotship/">Claim your DotShip name →</a>
+<a class="cta" href="https://wantprompt.com">WantPrompt MCP tools</a>
+<h2>Try it</h2>
+<pre>node bin/proofship.mjs doctor
+node bin/proofship.mjs run "fix the failing login test"
+node bin/proofship.mjs gate   # exit 0 only if proved</pre>
+<h2>ProofShip vs Cursor — honest</h2>
+<table><tr><th></th><th>ProofShip</th><th>Cursor</th></tr>
+<tr><td>Price</td><td>Free (free-tier/BYOK)</td><td>~$20/mo Pro subscription</td></tr>
+<tr><td>Editor</td><td>Any editor / terminal</td><td>Their VS Code fork</td></tr>
+<tr><td>"Done" means</td><td>Tests pass + attestation file</td><td>Model says done</td></tr>
+<tr><td>Tools</td><td>WantPrompt MCP, 55 tools (46 free)</td><td>Built-in</td></tr>
+<tr><td>Autocomplete</td><td>❌ not yet</td><td>✅</td></tr>
+<tr><td>Autonomous multi-file edits</td><td>❌ MVP: plans + proof gate</td><td>✅ agent mode</td></tr></table>
+<div class="honest"><strong>Honest MVP:</strong> v0.1.0 CLI harness, just built. No hosted editor, no autocomplete, no user-count claims, no paid plan and no buy button until fulfillment is verified. Waitlist = claim a free DotShip name; that's your identity for ProofShip, WantPrompt, and your devices.</div>
+<h2>Why proof-gated?</h2>
+<p>AI coding tools declare victory constantly. ProofShip's gate is mechanical: task specified, tests ran, tests passed — or it prints <code>NOT PROVED</code> and exits non-zero for CI. The attestation (checks, command, exit code, SHA-256) is written to <code>.proofship/proof.json</code>.</p>
+<p>Stack: WantPrompt (proof tools) · DotShip (name) · FrancoBase (backend).</p>
+</body></html>

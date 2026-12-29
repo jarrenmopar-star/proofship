@@ -1,0 +1,6 @@
+# ProofShip
+> Free, agent-native, proof-gated coding harness. The agent won't call it done until tests pass.
+MVP v0.1.0 CLI. No editor lock-in: use any editor/terminal. Model router: Google AI Studio/Gemini BYOK (GOOGLE_AI_STUDIO_KEY or GEMINI_API_KEY, free tier, gemini-2.5-flash default, key at https://aistudio.google.com/apikey), free-tier Groq/OpenRouter, or BYOK any OpenAI-compatible endpoint; offline plan+gate mode with no key. Keys read from env only, never printed.
+Connects WantPrompt MCP (55 tools, 46 free) via WANTPROMPT_MCP_URL. Identity/claim via DotShip name. Backend: FrancoBase.
+Commands: doctor, audit, run "<task>", gate, models. Proof attestation written to .proofship/proof.json; exit 0 only when proved.
+Honest limits: no hosted editor, no tab-autocomplete, no autonomous multi-file editing yet. No paid plan; no buy button until fulfillment verified.
