@@ -1,22 +1,29 @@
 {
- "name": "ProofShip",
- "version": "1.0",
- "description": "Free local CLI, BYOK/free-tier models; no paid plan live",
- "url": "https://jarrenmopar-star.github.io/proofship/",
- "free_tier": "Free local CLI, BYOK/free-tier models; no paid plan live",
  "capabilities": [
   "proof-gate",
   "audit",
-  "attestation-verify",
+  "test-detection",
   "model-routing-free-byok",
-  "mcp-client"
+  "mcp-client",
+  "json-cli-output",
+  "attestation-verify",
+  "tree-bound-attestation",
+  "github-action",
+  "signed-attestation",
+  "multi-suite-gate",
+  "mcp-server",
+  "vacuous-proof-guard"
  ],
- "endpoints": {
-  "attestation_schema": "https://jarrenmopar-star.github.io/proofship/attestation.schema.json",
-  "hosted_api": null
- },
+ "description": "Free local CLI proof gate. Doctor, audit, gate, run, init, keygen, verify, and models emit JSON for agent consumption; `proofship mcp` serves the same gate as an MCP stdio server (proofship_gate/verify/doctor/suites) so agents call it directly. Audit/gate report success only when a task is specified and detected tests ran and passed (or every suite in proofship.config.json, each recorded in the attestation); a zero-test or zero-passing summary fails the gate despite exit 0 (vacuous-proof guard, counts recorded); with a signing key configured the attestation is Ed25519-signed.",
+ "honesty": "MVP v0.5.0. The SHA-256 attestation digest is an unsigned integrity checksum; the optional Ed25519 signature authenticates the attestation only when the verifier pins the expected public key (--public-key) \u2014 an embedded key alone proves nothing, and a key holder can sign a lie. No hosted editor, autocomplete, user-count, or benchmark claims.",
+ "install": "node bin/proofship.mjs doctor",
+ "name": "ProofShip",
+ "pricing": "free (BYOK/free-tier models); no paid plan live",
+ "version": "0.5.0",
+ "attestation_schema": "https://jarrenmopar-star.github.io/proofship/attestation.schema.json",
+ "free_tier": "Free local CLI, BYOK/free-tier models; no paid plan live",
+ "url": "https://jarrenmopar-star.github.io/proofship/",
  "llms_txt": "https://jarrenmopar-star.github.io/proofship/llms.txt",
- "honesty": "Endpoints listed only where live-verified 2026-12-29 or explicitly marked staged/not-yet-live. No user, revenue, or benchmark claims.",
  "stack": [
   {
    "name": "WantPrompt",
@@ -49,15 +56,15 @@
   {
    "name": "HomeRelay",
    "url": "https://jarrenmopar-star.github.io/dotship/registry/homerelay.json",
-   "agent_json": "https://jarrenmopar-star.github.io/dotship/homerelay/agent.json (staged; 404 until DotShip Pages redeploys)",
-   "llms_txt": "https://jarrenmopar-star.github.io/dotship/homerelay/llms.txt (staged; 404 until DotShip Pages redeploys)",
+   "agent_json": "https://jarrenmopar-star.github.io/dotship/homerelay/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/dotship/homerelay/llms.txt",
    "free_tier": "Local pattern only, not hosted; no charges, no public device links"
   },
   {
    "name": "StackBridge",
    "url": "https://jarrenmopar-star.github.io/dotship/stackbridge/",
-   "agent_json": "https://jarrenmopar-star.github.io/dotship/stackbridge/agent.json (staged; 404 until DotShip Pages redeploys)",
-   "llms_txt": "https://jarrenmopar-star.github.io/dotship/stackbridge/llms.txt (staged; 404 until DotShip Pages redeploys)",
+   "agent_json": "https://jarrenmopar-star.github.io/dotship/stackbridge/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/dotship/stackbridge/llms.txt",
    "free_tier": "Free static registry/contract; no server, accounts, or charges; Pro later (held)"
   }
  ]

@@ -1,1 +1,71 @@
-{"capabilities":["proof-gate","audit","test-detection","model-routing-free-byok","mcp-client","json-cli-output"],"description":"Free local CLI proof gate. Doctor, audit, gate, run, and models emit JSON for agent consumption. Audit/gate report success only when a task is specified and detected tests ran and passed.","honesty":"MVP v0.1.0. The SHA-256 attestation is an unsigned integrity checksum, not proof against deliberate edits. No hosted editor, autocomplete, user-count, or benchmark claims.","install":"node bin/proofship.mjs doctor","name":"ProofShip","pricing":"free (BYOK/free-tier models); no paid plan live","version":"0.1.0"}
+{
+ "capabilities": [
+  "proof-gate",
+  "audit",
+  "test-detection",
+  "model-routing-free-byok",
+  "mcp-client",
+  "json-cli-output",
+  "attestation-verify",
+  "tree-bound-attestation",
+  "github-action",
+  "signed-attestation",
+  "multi-suite-gate",
+  "mcp-server",
+  "vacuous-proof-guard"
+ ],
+ "description": "Free local CLI proof gate. Doctor, audit, gate, run, init, keygen, verify, and models emit JSON for agent consumption; `proofship mcp` serves the same gate as an MCP stdio server (proofship_gate/verify/doctor/suites) so agents call it directly. Audit/gate report success only when a task is specified and detected tests ran and passed (or every suite in proofship.config.json, each recorded in the attestation); a zero-test or zero-passing summary fails the gate despite exit 0 (vacuous-proof guard, counts recorded); with a signing key configured the attestation is Ed25519-signed.",
+ "honesty": "MVP v0.5.0. The SHA-256 attestation digest is an unsigned integrity checksum; the optional Ed25519 signature authenticates the attestation only when the verifier pins the expected public key (--public-key) \u2014 an embedded key alone proves nothing, and a key holder can sign a lie. No hosted editor, autocomplete, user-count, or benchmark claims.",
+ "install": "node bin/proofship.mjs doctor",
+ "name": "ProofShip",
+ "pricing": "free (BYOK/free-tier models); no paid plan live",
+ "version": "0.5.0",
+ "attestation_schema": "https://jarrenmopar-star.github.io/proofship/attestation.schema.json",
+ "free_tier": "Free local CLI, BYOK/free-tier models; no paid plan live",
+ "url": "https://jarrenmopar-star.github.io/proofship/",
+ "llms_txt": "https://jarrenmopar-star.github.io/proofship/llms.txt",
+ "stack": [
+  {
+   "name": "WantPrompt",
+   "url": "https://wantprompt.com/",
+   "agent_json": "https://wantprompt.com/agent.json",
+   "llms_txt": "https://wantprompt.com/llms.txt",
+   "free_tier": "47 free MCP tools, no auth; 120 prompts free library"
+  },
+  {
+   "name": "DotShip",
+   "url": "https://jarrenmopar-star.github.io/dotship/",
+   "agent_json": "https://jarrenmopar-star.github.io/dotship/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/dotship/llms.txt",
+   "free_tier": "Free builder namespace; claims human-reviewed; nothing charged"
+  },
+  {
+   "name": "FrancoBase",
+   "url": "https://francobase-render.onrender.com/health",
+   "agent_json": "https://francobase-render.onrender.com/agent.json (not yet live - 404 on 2026-12-29; file staged in repo public/)",
+   "llms_txt": "https://francobase-render.onrender.com/llms.txt (not yet live - 404 on 2026-12-29; file staged in repo public/)",
+   "free_tier": "MIT self-host free; hosted Pro waitlist-only, no checkout"
+  },
+  {
+   "name": "ProofShip",
+   "url": "https://jarrenmopar-star.github.io/proofship/",
+   "agent_json": "https://jarrenmopar-star.github.io/proofship/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/proofship/llms.txt",
+   "free_tier": "Free local CLI, BYOK/free-tier models; no paid plan live"
+  },
+  {
+   "name": "HomeRelay",
+   "url": "https://jarrenmopar-star.github.io/dotship/registry/homerelay.json",
+   "agent_json": "https://jarrenmopar-star.github.io/dotship/homerelay/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/dotship/homerelay/llms.txt",
+   "free_tier": "Local pattern only, not hosted; no charges, no public device links"
+  },
+  {
+   "name": "StackBridge",
+   "url": "https://jarrenmopar-star.github.io/dotship/stackbridge/",
+   "agent_json": "https://jarrenmopar-star.github.io/dotship/stackbridge/agent.json",
+   "llms_txt": "https://jarrenmopar-star.github.io/dotship/stackbridge/llms.txt",
+   "free_tier": "Free static registry/contract; no server, accounts, or charges; Pro later (held)"
+  }
+ ]
+}
